@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 580 210" width="580" height="210" role="img" aria-labelledby="inheritance-title" style="display:block;margin:auto;max-width:100%;height:auto">
+  <title id="inheritance-title">One grid overrides the stroke width inherited by its nodes</title>
+  <g transform="translate(16 18)" stroke="currentColor" stroke-width="2" fill="none">
+    <rect width="548" height="174" rx="6" fill="var(--background, #faf8f3)" stroke="var(--accent, #25645f)" stroke-opacity=".65"/>
+    <g transform="translate(32 47)" stroke-width="3">
+      <rect width="258" height="101" rx="6" fill="var(--surface, #eeeae2)" stroke="var(--accent, #25645f)" stroke-opacity=".65"/>
+      <circle cx="48" cy="66" r="16"/>
+      <g fill="currentColor" stroke="none" font-family="system-ui, sans-serif" font-size="14">
+        <text x="16" y="26" font-weight="650">H</text>
+        <text x="39" y="26">Stroke width 3</text>
+        <text x="48" y="66" font-family="ui-monospace, monospace" font-size="16" text-anchor="middle" dominant-baseline="middle">X</text>
+        <text x="76" y="66" dominant-baseline="middle">Inherits 3 from H</text>
+      </g>
+    </g>
+    <rect x="337" y="97" width="32" height="32"/>
+    <g fill="currentColor" stroke="none" font-family="system-ui, sans-serif" font-size="14">
+      <text x="17" y="27" font-weight="650">R</text>
+      <text x="40" y="27">Stroke width 2</text>
+      <text x="353" y="113" font-family="ui-monospace, monospace" font-size="16" text-anchor="middle" dominant-baseline="middle">Y</text>
+      <text x="381" y="113" dominant-baseline="middle">Inherits 2 from R</text>
+    </g>
+  </g>
+</svg>

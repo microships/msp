@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 338" width="680" height="338" role="img" aria-labelledby="ports-title ports-desc" style="display:block;margin:auto;max-width:100%;height:auto">
+  <title id="ports-title">Example mship on the MSP layout grid</title>
+  <desc id="ports-desc">HTTP handler h invokes provided interface I. In CORE, timeout T wraps flow fl. The flow calls core cr and persistence interface O. Adapter a translates calls from O to SQL client interface S. The flow publishes events through interface E and RabbitMQ adapter R.</desc>
+  <defs>
+    <marker id="ports-flow-head" viewBox="0 0 8 8" refX="8" refY="4" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M0 0 8 4 0 8Z" fill="currentColor"/>
+    </marker>
+  </defs>
+  <path d="M48 50H324a16 10 0 0 0 32 0h276q12 0 12 12v236q0 12-12 12H48q-12 0-12-12V62q0-12 12-12Z"
+        fill="var(--background, #faf8f3)" stroke="var(--accent, #25645f)" stroke-width="2"/>
+  <g fill="var(--surface, #eeeae2)" fill-opacity=".72" stroke="var(--border, #d8d1c5)">
+    <rect x="48" y="94" width="140" height="204"/>
+    <rect x="200" y="94" width="280" height="204"/>
+    <rect x="492" y="94" width="140" height="204"/>
+  </g>
+  <g fill="none" stroke="var(--border, #d8d1c5)" stroke-opacity=".6">
+    <path d="M118 94v204 M270 94v204 M340 94v204 M410 94v204 M562 94v204"/>
+    <path d="M48 162h140m12 0h280m12 0h140M48 230h140m12 0h280m12 0h140"/>
+  </g>
+  <rect x="270" y="94" width="140" height="136" fill="var(--accent, #25645f)" fill-opacity=".11" stroke="var(--accent, #25645f)" stroke-width="2"/>
+  <g fill="none" stroke="currentColor" stroke-width="2">
+    <path d="M83 179V140q0-12 12-12h41" marker-end="url(#ports-flow-head)"/>
+    <path d="M170 128H288" marker-end="url(#ports-flow-head)"/>
+    <path d="M392 128H510" marker-end="url(#ports-flow-head)"/>
+    <path d="M527 145v34" marker-end="url(#ports-flow-head)"/>
+    <path d="M536 196H580" marker-end="url(#ports-flow-head)"/>
+    <path d="M366 145v39q0 12-12 12h-32" marker-end="url(#ports-flow-head)"/>
+    <g stroke-dasharray="1 6" stroke-linecap="round">
+      <path d="M384 145V252q0 12 12 12H510" marker-end="url(#ports-flow-head)"/>
+      <path d="M544 264h44" marker-end="url(#ports-flow-head)"/>
+    </g>
+  </g>
+  <path d="M343 105h-6v12m0 22v12h6m58-46h6v12m0 22v12h-6"
+        stroke="var(--accent, #25645f)" stroke-width="2" fill="none"/>
+  <g fill="var(--background, #faf8f3)" stroke="currentColor" stroke-width="2">
+    <circle cx="153" cy="128" r="16"/>
+    <path d="M83 180 99 212H67Z"/>
+    <path d="M305 112 321 128 305 144 289 128Z"/>
+    <rect x="359" y="112" width="32" height="32"/>
+    <rect x="289" y="180" width="32" height="32"/>
+    <circle cx="527" cy="128" r="16"/>
+    <path d="M527 180 543 212H511Z"/>
+    <circle cx="597" cy="196" r="16"/>
+    <circle cx="527" cy="264" r="16"/>
+    <path d="M597 248 613 280H581Z"/>
+  </g>
+  <g font-family="ui-monospace, monospace" font-size="15" text-anchor="middle">
+    <g fill="var(--accent, #25645f)" font-weight="650">
+      <text x="118" y="77">IN</text>
+      <text x="340" y="77">CORE</text>
+      <text x="562" y="77">OUT</text>
+      <text x="286" y="114">G</text>
+    </g>
+    <g fill="currentColor">
+      <text x="153" y="133">I</text>
+      <text x="83" y="207">h</text>
+      <text x="305" y="133">T</text>
+      <text x="375" y="133">fl</text>
+      <text x="305" y="201">cr</text>
+      <text x="527" y="133">O</text>
+      <text x="527" y="207">a</text>
+      <text x="597" y="201">S</text>
+      <text x="527" y="269">E</text>
+      <text x="597" y="275">R</text>
+    </g>
+  </g>
+</svg>

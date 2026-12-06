@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 338" width="680" height="338" role="img" aria-labelledby="space-title space-desc" style="display:block;margin:auto;max-width:100%;height:auto">
+  <title id="space-title">Empty mship layout grid</title>
+  <desc id="space-desc">A package contains IN, CORE, and OUT grids. A nested grid G in CORE starts at row zero, column one, and spans two rows and two columns. The grid contains no component nodes.</desc>
+  <path d="M48 50H324a16 10 0 0 0 32 0h276q12 0 12 12v236q0 12-12 12H48q-12 0-12-12V62q0-12 12-12Z"
+        fill="var(--background, #faf8f3)" stroke="var(--accent, #25645f)" stroke-width="2"/>
+  <g fill="var(--surface, #eeeae2)" fill-opacity=".72" stroke="var(--border, #d8d1c5)">
+    <rect x="48" y="94" width="140" height="204"/>
+    <rect x="200" y="94" width="280" height="204"/>
+    <rect x="492" y="94" width="140" height="204"/>
+  </g>
+  <g fill="none" stroke="var(--border, #d8d1c5)">
+    <path d="M118 94v204 M270 94v204 M340 94v204 M410 94v204 M562 94v204"/>
+    <path d="M48 162h140m12 0h280m12 0h140M48 230h140m12 0h280m12 0h140"/>
+  </g>
+  <rect x="270" y="94" width="140" height="136" fill="var(--accent, #25645f)" fill-opacity=".11" stroke="var(--accent, #25645f)" stroke-width="2"/>
+  <g font-family="ui-monospace, monospace" font-size="15" text-anchor="middle">
+    <g fill="var(--accent, #25645f)" font-weight="650">
+      <text x="118" y="77">IN</text>
+      <text x="340" y="77">CORE</text>
+      <text x="562" y="77">OUT</text>
+      <text x="286" y="114">G</text>
+    </g>
+    <g fill="var(--muted, #69655d)" font-size="13">
+      <text x="305" y="325">1</text>
+      <text x="375" y="325">2</text>
+      <text x="235" y="325">0</text>
+      <text x="445" y="325">3</text>
+      <text x="23" y="133">0</text>
+      <text x="23" y="201">1</text>
+      <text x="23" y="269">2</text>
+    </g>
+  </g>
+</svg>

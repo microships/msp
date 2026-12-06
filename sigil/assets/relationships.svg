@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 124" width="680" height="124" role="img" aria-labelledby="relations-title relations-desc" style="display:block;margin:auto;max-width:100%;height:auto">
+  <title id="relations-title">Layout multiplicities</title>
+  <desc id="relations-desc">The root grid has no parent. Each other grid and each node has exactly one parent grid. A grid can contain zero or more child grids and nodes.</desc>
+  <defs>
+    <marker id="layout-erd-zero-one" viewBox="0 0 26 18" refX="25" refY="9" markerWidth="26" markerHeight="18" markerUnits="userSpaceOnUse" orient="auto-start-reverse">
+      <g fill="none" stroke="var(--accent, #25645f)" stroke-width="1.5">
+        <circle cx="9" cy="9" r="3.2" fill="var(--surface, #eeeae2)"/>
+        <path d="M21 4v10"/>
+      </g>
+    </marker>
+    <marker id="layout-erd-one-one" viewBox="0 0 26 18" refX="25" refY="9" markerWidth="26" markerHeight="18" markerUnits="userSpaceOnUse" orient="auto-start-reverse">
+      <g fill="none" stroke="var(--accent, #25645f)" stroke-width="1.5">
+        <path d="M9 4v10"/>
+        <path d="M21 4v10"/>
+      </g>
+    </marker>
+    <marker id="layout-erd-zero-many" viewBox="0 0 26 18" refX="25" refY="9" markerWidth="26" markerHeight="18" markerUnits="userSpaceOnUse" orient="auto-start-reverse">
+      <g fill="none" stroke="var(--accent, #25645f)" stroke-width="1.5">
+        <circle cx="9" cy="9" r="3.2" fill="var(--surface, #eeeae2)"/>
+        <path d="m22 4-9 5 9 5"/>
+      </g>
+    </marker>
+  </defs>
+  <style>
+    .rel-heading { fill: var(--accent, #25645f); font: 650 14px ui-monospace, monospace; }
+    .rel-name { fill: currentColor; font: 550 14px system-ui, sans-serif; }
+    .rel-verb { fill: var(--muted, #69655d); font: 12px system-ui, sans-serif; text-anchor: middle; }
+  </style>
+  <g>
+    <rect x="12" y="14" width="656" height="96" rx="7" fill="var(--surface, #eeeae2)" stroke="var(--border, #d8d1c5)"/>
+    <text x="28" y="35" class="rel-heading">Spatial containment</text>
+    <g transform="translate(0 59)">
+      <text x="187" y="5" class="rel-name" text-anchor="end">Parent grid</text>
+      <path d="M205 0H475" stroke="var(--accent, #25645f)" stroke-width="1.5" marker-start="url(#layout-erd-zero-one)" marker-end="url(#layout-erd-zero-many)"/>
+      <text x="340" y="-7" class="rel-verb">contains</text>
+      <text x="493" y="5" class="rel-name">Grid</text>
+    </g>
+    <g transform="translate(0 95)">
+      <text x="187" y="5" class="rel-name" text-anchor="end">Grid</text>
+      <path d="M205 0H475" stroke="var(--accent, #25645f)" stroke-width="1.5" marker-start="url(#layout-erd-one-one)" marker-end="url(#layout-erd-zero-many)"/>
+      <text x="340" y="-7" class="rel-verb">contains</text>
+      <text x="493" y="5" class="rel-name">Node</text>
+    </g>
+  </g>
+</svg>
