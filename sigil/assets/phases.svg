@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 580 168" width="580" height="168" role="img" aria-labelledby="phases-title" style="display:block;margin:auto;max-width:100%;height:auto">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 168" width="680" height="168" role="img" aria-labelledby="phases-title" style="display:block;margin:auto;max-width:100%;height:auto">
   <title id="phases-title">The two phases of MSP</title>
   <defs>
     <marker id="phases-arrow" viewBox="0 0 8 8" refX="8" refY="4" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto">
@@ -6,12 +6,12 @@
     </marker>
   </defs>
   <g fill="none" stroke="currentColor">
-    <path d="M12 83H568" stroke-width="1" opacity=".25"/>
+    <path d="M12 83H668" stroke-width="1" opacity=".25"/>
     <g stroke="var(--accent, #25645f)" stroke-width="2" marker-end="url(#phases-arrow)">
-      <path d="M291 48H343"/>
-      <path d="M464 48H519"/>
-      <path d="M288 126H343"/>
-      <path d="M464 126H519"/>
+      <path d="M305 48H365"/>
+      <path d="M465 48H535"/>
+      <path d="M305 126H365"/>
+      <path d="M465 126H535"/>
     </g>
   </g>
   <g fill="currentColor" font-family="system-ui, sans-serif" font-size="15">
@@ -20,12 +20,12 @@
       <text x="16" y="131">2. Mship Assembly</text>
     </g>
     <g text-anchor="middle">
-      <text x="248" y="53">Contracts</text>
-      <text x="405" y="53">Layout</text>
-      <text x="546" y="53">SVG</text>
-      <text x="248" y="131">Scaffold</text>
-      <text x="405" y="131">Implement</text>
-      <text x="546" y="131">Bind and start</text>
+      <text x="250" y="53">Contracts</text>
+      <text x="415" y="53">Layout</text>
+      <text x="600" y="53">SVG</text>
+      <text x="250" y="131">Scaffold</text>
+      <text x="415" y="131">Implement</text>
+      <text x="600" y="131">Bind and start</text>
     </g>
   </g>
 </svg>

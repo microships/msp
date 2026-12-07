@@ -2,9 +2,11 @@
 
 The Microship Protocol (MSP) specifies the interface contracts, schematics, and assembly of mships.
 
-**MSP 0.1.0 · Public beta**
+**MSP 0.1.1 · Public beta**
 
-The [paper](sigil/intro.md) defines beta conformance and marks proposed design and tooling separately. The release identifier is `v0.1.0`.
+The [paper](sigil/intro.md) defines beta conformance and marks proposed design and tooling separately. The edition's release identifier is `v0.1.1`.
+
+This revision clarifies the engineering analogy, entry and outro I/O roles, interface multiplicity, and the distinction between wiring and runtime traffic. The beta conformance requirements are unchanged from 0.1.0.
 
 ## Build
 

@@ -18,7 +18,7 @@
     <circle cx="481" cy="97" r="16"/><circle cx="481" cy="150" r="16"/><circle cx="481" cy="203" r="16"/>
   </g>
   <g fill="var(--accent, #25645f)" font-family="ui-monospace, monospace" font-size="14" font-weight="650" text-anchor="middle">
-    <text x="340" y="49">mship</text><text x="199" y="60">IN</text><text x="340" y="60">CORE</text><text x="481" y="60">OUT</text>
+    <text x="340" y="42" font-size="12">mship</text><text x="199" y="61">IN</text><text x="340" y="61">CORE</text><text x="481" y="61">OUT</text>
   </g>
   <g fill="currentColor" font-family="system-ui, sans-serif" font-size="13" text-anchor="middle">
     <text x="62" y="113">HTTP</text><text x="62" y="193">WebSocket</text><text x="618" y="102">Persistence</text><text x="618" y="155">Queue</text><text x="618" y="208">API</text>

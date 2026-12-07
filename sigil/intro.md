@@ -1,6 +1,6 @@
 # The Microship Protocol
 
-MSP 0.1.0 · Public beta
+MSP 0.1.1 · Public beta
 
 Copyright © 2026 Lucas Nicolás Masiero. All rights reserved.
 
@@ -73,7 +73,7 @@ The pinout shows what to connect. Its arrows point from adapters to the interfac
 
 #### Interface multiplicity
 
-An mship may expose several entry I/Os in parallel and depend on several outro I/Os. The cardinalities need not match.
+An mship may expose several entry I/Os in parallel and depend on several outro I/Os. The cardinalities need not match; an mship may have no required external interfaces.
 
 $$
 \begin{aligned}
@@ -97,7 +97,11 @@ $$
 For this conceptual model, consider one entry I/O, $I$, and $n$ outro I/Os, $O_1,\ldots,O_n$, connected to the core $C_m$.
 
 $$
-m=(I_m,C_m,O_m),\qquad I_m=\{I\},\quad O_m=\{O_1,\ldots,O_n\},\quad n\ge 0
+\begin{aligned}
+m&=(I_m,C_m,O_m),\\
+I_m&=\{I\},\\
+O_m&=\{O_1,\ldots,O_n\},\quad n\ge 0.
+\end{aligned}
 $$
 
 - **IN:** one entry I/O in this simplified model, through which callers invoke the mship and receive results.
@@ -121,7 +125,7 @@ A schematic describes the possible paths of interaction, not the traffic present
 - In software engineering, a trace represents a structural relation along which discrete information units may be exchanged.
 - Call arguments, results, errors, events and network messages are examples of these units. A logical unit need not correspond to exactly one physical network packet.
 
-Let $\tau$ denote a logical transfer unit and $N_e([t,t+\Delta t))$ the number of such units crossing a directed edge $e$ in a time window.
+Let $\tau$ denote a logical transfer unit and $N_e([t,t+\Delta t))$ the number of such units crossing a connection in one selected direction $e$ during a window of duration $\Delta t>0$.
 
 $$
 \begin{aligned}
@@ -131,7 +135,7 @@ N_e([t,t+\Delta t))&\in\mathbb{N}_0,\\
 \end{aligned}
 $$
 
-The observed rate $\lambda_e$ is measured in units of $\tau$ per unit time; an existing edge can have rate zero. For a bidirectional interface, measure the two directions separately.
+The observed rate $\lambda_e$ is measured in units of $\tau$ per unit time; an existing connection can have rate zero. Measure the two directions separately, including the return of a synchronous call, without treating them as two independently initiated schematic traces.
 
 #### Capacity and hotspots
 
@@ -147,7 +151,7 @@ $$
 - $\rho\approx1$: little spare capacity; latency may increase.
 - $\rho>1$: sustained offered load exceeds capacity; buffering, backpressure, rejection or loss must account for the excess.
 
-For an ideal lossless fluid approximation with a nonempty queue $Q$:
+For an ideal lossless fluid approximation, when all offered work is admitted and a nonempty queue $Q$ is served at capacity:
 
 $$
 \frac{dQ}{dt}=\lambda-\mu
@@ -249,7 +253,7 @@ In this proposed assembly, startup supplies the OUT interfaces, wires the CORE f
 
 #### IN · Provided interfaces
 
-Each IN interface declares one fixed transport, HTTP or gRPC. Multiplexer `m` dispatches by method and path for HTTP or by service method for gRPC. Each route entry `r` is paired one-to-one with an entry flow `fl`. Handler `h` translates the request into the flow’s input and maps its result back to the transport.
+In this proposed assembly, each IN interface declares one fixed transport, HTTP or gRPC. Multiplexer `m` dispatches by method and path for HTTP or by service method for gRPC. Each route entry `r` is paired one-to-one with an entry flow `fl`. Handler `h` translates the request into the flow’s input and maps its result back to the transport.
 
 #### CORE · Flows and domain rules
 
@@ -410,7 +414,7 @@ An mship claiming conformance with this edition must meet four requirements.
 | **mship** | Microship, a software component with explicit provided and required ports |
 | **MSN** | Microship Schematic Notation |
 | **SVG** | Scalable Vector Graphics, the schematic output format |
-| **IN / CORE / OUT** | Entry I/O and transport / flows and domain / outro I/Os and infrastructure |
+| **IN / CORE / OUT** | Entry I/Os and transport / flows and domain / outro I/Os and infrastructure |
 | **Entry I/O / outro I/O** | Provided / required interface role; both may exchange information in either direction according to their contracts |
 | **Logical transfer unit** | A discrete information exchange counted at a selected observation boundary; not necessarily a network packet |
 | **Interface / port** | Contract an mship provides or requires |
