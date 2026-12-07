@@ -38,7 +38,7 @@ The analogy is structural: software exchanges information through contracts rath
 
 | Phase | Starting point | Result |
 | --- | --- | --- |
-| **1. Design / Architecture** | Capability and boundary contracts | Component schematic and interaction model |
+| **1. Design** | Capability and boundary contracts | Component schematic and interaction model |
 | **2. Assembly** | Architecture and implementation choices | Configured, bound, executable mship |
 
 $$
@@ -159,9 +159,9 @@ This is a conceptual model for observing a running schematic, not a new conforma
 
 ## How does MSP work?
 
-![Mship Architecture produces interface contracts and an SVG schematic. Mship Assembly supplies implementations and starts the mship.](assets/phases.svg)
+![Mship Design produces interface contracts and an SVG schematic. Mship Assembly supplies implementations and starts the mship.](assets/phases.svg)
 
-### 1. Mship Architecture
+### 1. Mship Design
 
 Define what the mship provides and requires, then draw its components and the traces between them.
 
