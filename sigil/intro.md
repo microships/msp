@@ -14,13 +14,75 @@ Copyright © 2026 Lucas Nicolás Masiero. All rights reserved.
 
 ## What is MSP?
 
-The Microship Protocol (MSP) defines how to design and implement software components called **mships**.
+The Microship Protocol (MSP) defines how to design and implement software components called **mships**, drawing a structural analogy between electrical and software engineering.
+
+- **Electrical engineering:** compose electronic components into circuits and integrated circuits.
+- **Software engineering:** compose software components into microservices and connect their interfaces into larger systems.
+- **MSP:** apply the discipline of circuit design and assembly to software, with explicit contracts, recognizable component roles, and configurable infrastructure bindings.
+
+### The engineering bridge
+
+![Electrical engineering and software engineering connected through MSP: circuit design corresponds to software architecture, and circuit assembly corresponds to implementation and binding.](assets/engineering-bridge.svg)
+
+| Electrical engineering | Software engineering |
+| --- | --- |
+| Integrated circuit and pinout | Mship and its provided/required ports |
+| Circuit components | Software components with explicit roles |
+| Electrical traces | Information exchanges |
+| Circuit schematic | Software architecture schematic |
+| Assembly of a circuit | Implementation and binding of components |
+
+The analogy is structural: software exchanges information through contracts rather than transmitting electrical signals.
+
+### Two engineering phases
+
+| Phase | Starting point | Result |
+| --- | --- | --- |
+| **1. Design / Architecture** | Capability and boundary contracts | Component schematic and interaction model |
+| **2. Assembly** | Architecture and implementation choices | Configured, bound, executable mship |
+
+$
+\text{Contracts}
+\xrightarrow{\text{design}}
+\text{Architecture}
+\xrightarrow{\text{assembly}}
+\text{Mship}
+$
+
+- **Design:** identify ports, place components in a two-dimensional layout, and describe exchanges as graph edges.
+- **Assembly:** implement components, organize their code, select OUT bindings through configuration, and wire the mship before accepting traffic.
+
+The architecture guides implementation; it is not a claim that a schematic can automatically be compiled into a complete service.
+
+### The mship boundary
 
 An mship’s **I/O** consists of input and output interfaces, also called **ports**. **IN** holds the interfaces the mship provides to callers. **OUT** holds the interfaces it requires from its environment.
 
 ![Mship pinout. IN at left is a provided interface. OUT at right is a required interface. A triangular adapter points to the interface it binds on each side.](assets/boundary.svg)
 
 The pinout shows what to connect. Its arrows point from adapters to the interfaces they bind. Schematic traces show runtime interactions.
+
+### Composition across boundaries · conceptual
+
+![A caller uses an mship's provided port. The core reaches persistence, messaging or another microship through required interfaces and compatible bindings.](assets/composition-overview.svg)
+
+Let $I_m$ and $O_m$ be the provided and required port sets of an mship $m$, and $C_m$ its core.
+
+$
+m=(I_m,C_m,O_m)
+$
+
+- **IN:** what callers can request from the mship.
+- **CORE:** the flows and domain rules that fulfill its purpose.
+- **OUT:** the services it needs from its environment, such as persistence, queues or other APIs.
+
+A required port $o\in O_m$ may be bound to a compatible provided port $i\in I_n$ of another mship $n$, directly or through an adapter.
+
+$
+o \leadsto i
+$
+
+The contract is the point of composition; consumers need not depend on the supplier's internal circuitry. Cross-mship composition rules remain an open decision in this edition.
 
 ## How does MSP work?
 
