@@ -71,6 +71,25 @@ Every boundary port is an **I/O interface**: it can carry information in either 
 
 The pinout shows what to connect. Its arrows point from adapters to the interfaces they bind. Schematic traces show runtime interactions. A directed synchronous trace already includes its return; the headless trace has the distinct meaning that either endpoint can initiate.
 
+#### Interface multiplicity
+
+An mship may expose several entry I/Os in parallel and depend on several outro I/Os. The cardinalities need not match.
+
+$$
+\begin{aligned}
+m&=(I_m,C_m,O_m),\\
+I_m&=\{I_1,\ldots,I_p\},\\
+O_m&=\{O_1,\ldots,O_q\}.
+\end{aligned}
+$$
+
+- **Entries:** for example, an HTTP API, a gRPC service or a WebSocket endpoint, potentially on different network ports.
+- **Outros:** for example, persistence, messaging or another API.
+- An architectural port is an interface contract, not necessarily a TCP port; several contracts may share a listener.
+- This edition's proposed IN assembly covers HTTP and gRPC. WebSocket is an illustrative extension, not an additional conformance requirement.
+
+![A general mship with multiple entry and outro I/Os. Each interface is bidirectional according to its contract; arrows show default initiation.](assets/multiplicity.svg)
+
 ### Composition across boundaries · conceptual
 
 ![One entry I/O and three outro I/Os. Arrows show the usual direction of initiation; information may return through each interface as permitted by its contract.](assets/composition-overview.svg)
@@ -93,6 +112,50 @@ o \leadsto i
 $$
 
 The contract is the point of composition; consumers need not depend on the supplier's internal circuitry. Cross-mship composition rules remain an open decision in this edition.
+
+### Wiring and traffic · conceptual
+
+A schematic describes the possible paths of interaction, not the traffic present at every instant.
+
+- In electrical engineering, conductive paths exist whether or not current is flowing. Electrons are quantum particles described by quantum states, not tiny classical marbles traveling along a wire; electromagnetic fields govern electrical behavior.
+- In software engineering, a trace represents a structural relation along which discrete information units may be exchanged.
+- Call arguments, results, errors, events and network messages are examples of these units. A logical unit need not correspond to exactly one physical network packet.
+
+Let $\tau$ denote a logical transfer unit and $N_e([t,t+\Delta t))$ the number of such units crossing a directed edge $e$ in a time window.
+
+$$
+\begin{aligned}
+G&=(V,E),\\
+N_e([t,t+\Delta t))&\in\mathbb{N}_0,\\
+\lambda_e(t;\Delta t)&=\frac{N_e([t,t+\Delta t))}{\Delta t}
+\end{aligned}
+$$
+
+The observed rate $\lambda_e$ is measured in units of $\tau$ per unit time; an existing edge can have rate zero. For a bidirectional interface, measure the two directions separately.
+
+#### Capacity and hotspots
+
+![The same structural trace can be idle or carry discrete transfers. A slower consumer causes queued units to accumulate upstream when arrival rate exceeds capacity.](assets/traffic.svg)
+
+Let $\lambda$ be the offered arrival rate and $\mu$ the sustainable consumption capacity of a component, measured using the same transfer unit.
+
+$$
+\rho=\frac{\lambda}{\mu},\qquad \mu>0
+$$
+
+- $\rho<1$: capacity exceeds average offered load, though bursts may still queue.
+- $\rho\approx1$: little spare capacity; latency may increase.
+- $\rho>1$: sustained offered load exceeds capacity; buffering, backpressure, rejection or loss must account for the excess.
+
+For an ideal lossless fluid approximation with a nonempty queue $Q$:
+
+$$
+\frac{dQ}{dt}=\lambda-\mu
+$$
+
+A **hotspot** is a component or connection where demand approaches or exceeds its available capacity, for example a slow database, limited connection pool or rate-limited API. The analogy with electrical resistance is qualitative, not Ohm's law applied to software.
+
+This is a conceptual model for observing a running schematic, not a new conformance requirement.
 
 ## How does MSP work?
 
@@ -173,6 +236,14 @@ MSP defines the schematic model. MSN is planned as a declarative way to author i
 ### 2. Mship Assembly
 
 In this proposed assembly, startup supplies the OUT interfaces, wires the CORE flows and IN handlers, then starts accepting traffic.
+
+#### Binding at the boundary · design intent
+
+- Like fitting a chip into a compatible socket, assembly connects the entry and outro I/Os to their environment without requiring changes to the internal domain circuitry.
+- **Entry adaptation:** handlers and transport bindings expose provided contracts, for example over HTTP. Listener settings may be configurable; replacing a transport requires a compatible, implemented binding.
+- **Outro adaptation:** factories, builders and adapters supply required contracts, for example through a SQL-backed persistence implementation.
+- **Configuration:** selects and parameterizes available compatible bindings. The current proposed profile format configures OUT; a common configuration model for IN and OUT is a design direction, not a released requirement.
+- The same core can be reused when boundary contracts and behavior are preserved; configuration cannot supply an adapter that has not been implemented.
 
 ![Mship assembly relationships. Multiplexer m registers routes r, each paired with an entry flow fl through handler h. The flow can use domain rules cr and the required port i at the edge of OUT. Crow’s feet show how i relates to factories f and their concrete choices c.](assets/assembly-relations.svg)
 
@@ -341,6 +412,7 @@ An mship claiming conformance with this edition must meet four requirements.
 | **SVG** | Scalable Vector Graphics, the schematic output format |
 | **IN / CORE / OUT** | Entry I/O and transport / flows and domain / outro I/Os and infrastructure |
 | **Entry I/O / outro I/O** | Provided / required interface role; both may exchange information in either direction according to their contracts |
+| **Logical transfer unit** | A discrete information exchange counted at a selected observation boundary; not necessarily a network packet |
 | **Interface / port** | Contract an mship provides or requires |
 | **Adapter** | Component that exposes one interface by translating calls to another interface or concrete implementation |
 | **Controller / wrapper** | Operational policy applied around a component, such as a timeout |

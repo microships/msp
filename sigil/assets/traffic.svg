@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 300" width="680" height="300" role="img" aria-labelledby="traffic-title traffic-desc" style="display:block;margin:auto;max-width:100%;height:auto">
+  <title id="traffic-title">Structural traces, discrete transfers and bottlenecks</title>
+  <desc id="traffic-desc">An idle trace has no transfers. An active trace carries discrete logical transfer units. In the third row a consumer with less capacity than the offered arrival rate has units accumulating upstream.</desc>
+  <defs><marker id="traffic-arrow" viewBox="0 0 8 8" refX="8" refY="4" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 8 4 0 8Z" fill="var(--accent, #25645f)"/></marker></defs>
+  <g fill="var(--surface, #eeeae2)" fill-opacity=".72" stroke="var(--border, #d8d1c5)">
+    <rect x="12" y="10" width="656" height="80" rx="7"/><rect x="12" y="101" width="656" height="80" rx="7"/><rect x="12" y="192" width="656" height="96" rx="7"/>
+  </g>
+  <g fill="var(--accent, #25645f)" font-family="system-ui, sans-serif" font-size="15" font-weight="650">
+    <text x="28" y="33">Idle</text><text x="28" y="124">Active</text><text x="28" y="215">Hotspot</text>
+  </g>
+  <g fill="var(--background, #faf8f3)" stroke="currentColor" stroke-width="1.5">
+    <rect x="158" y="36" width="32" height="32"/><rect x="580" y="36" width="32" height="32"/>
+    <rect x="158" y="127" width="32" height="32"/><rect x="580" y="127" width="32" height="32"/>
+    <rect x="158" y="222" width="32" height="32"/><rect x="580" y="222" width="32" height="32"/>
+  </g>
+  <g fill="none" stroke="var(--accent, #25645f)" stroke-width="1.8" marker-end="url(#traffic-arrow)">
+    <path d="M190 52H580"/><path d="M190 143H580"/><path d="M190 238H580"/>
+  </g>
+  <g fill="var(--background, #faf8f3)" stroke="var(--accent, #25645f)" stroke-width="1.5">
+    <rect x="246" y="132" width="22" height="22" rx="3"/><rect x="358" y="132" width="22" height="22" rx="3"/><rect x="470" y="132" width="22" height="22" rx="3"/>
+    <rect x="386" y="227" width="22" height="22" rx="3"/><rect x="411" y="227" width="22" height="22" rx="3"/><rect x="436" y="227" width="22" height="22" rx="3"/><rect x="461" y="227" width="22" height="22" rx="3"/><rect x="486" y="227" width="22" height="22" rx="3"/><rect x="511" y="227" width="22" height="22" rx="3"/><rect x="536" y="227" width="22" height="22" rx="3"/>
+  </g>
+  <g fill="currentColor" font-family="ui-monospace, monospace" font-size="13" text-anchor="middle">
+    <text x="174" y="57">u</text><text x="596" y="57">v</text><text x="174" y="148">u</text><text x="596" y="148">v</text><text x="174" y="243">u</text><text x="596" y="243">v</text>
+    <text x="257" y="148">τ</text><text x="369" y="148">τ</text><text x="481" y="148">τ</text>
+    <text x="397" y="243">τ</text><text x="422" y="243">τ</text><text x="447" y="243">τ</text><text x="472" y="243">τ</text><text x="497" y="243">τ</text><text x="522" y="243">τ</text><text x="547" y="243">τ</text>
+  </g>
+  <g fill="var(--muted, #69655d)" font-family="system-ui, sans-serif" font-size="13">
+    <text x="28" y="58">Rate = 0</text><text x="28" y="149">Rate &gt; 0</text><text x="28" y="240">λ &gt; μ</text>
+    <text x="385" y="77" text-anchor="middle">Structural connection remains present</text>
+    <text x="385" y="171" text-anchor="middle">Discrete logical units τ</text>
+    <text x="462" y="274" text-anchor="middle">Queue accumulates before limited consumer</text>
+  </g>
+  <path d="M376 256v5h181v-5" fill="none" stroke="var(--accent, #25645f)" stroke-width="1.5"/>
+</svg>
