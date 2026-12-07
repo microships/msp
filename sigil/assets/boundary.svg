@@ -9,9 +9,9 @@
   <g fill="none" stroke="var(--accent, #25645f)" stroke-width="2">
     <rect x="244" y="64" width="152" height="90" rx="9" fill="var(--surface, #eeeae2)"/>
     <rect x="252" y="72" width="136" height="74" rx="5" stroke-opacity=".28"/>
-    <path d="M88 109H227" marker-end="url(#boundary-binding)"/>
-    <path d="M552 109H413" marker-end="url(#boundary-binding)"/>
-    <path d="M78 89l20 40H58ZM562 89l20 40h-40Z" fill="var(--background, #faf8f3)"/>
+    <path d="M86 109H227" marker-end="url(#boundary-binding)"/>
+    <path d="M554 109H413" marker-end="url(#boundary-binding)"/>
+    <path d="M78 93l16 32H62ZM562 93l16 32h-32Z" fill="var(--background, #faf8f3)"/>
     <circle cx="244" cy="109" r="16" fill="var(--background, #faf8f3)"/>
     <circle cx="396" cy="109" r="16" fill="var(--background, #faf8f3)"/>
   </g>
