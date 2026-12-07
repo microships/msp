@@ -41,13 +41,13 @@ The analogy is structural: software exchanges information through contracts rath
 | **1. Design / Architecture** | Capability and boundary contracts | Component schematic and interaction model |
 | **2. Assembly** | Architecture and implementation choices | Configured, bound, executable mship |
 
-$
+$$
 \text{Contracts}
 \xrightarrow{\text{design}}
 \text{Architecture}
 \xrightarrow{\text{assembly}}
 \text{Mship}
-$
+$$
 
 - **Design:** identify ports, place components in a two-dimensional layout, and describe exchanges as graph edges.
 - **Assembly:** implement components, organize their code, select OUT bindings through configuration, and wire the mship before accepting traffic.
@@ -56,31 +56,41 @@ The architecture guides implementation; it is not a claim that a schematic can a
 
 ### The mship boundary
 
-An mship’s **I/O** consists of input and output interfaces, also called **ports**. **IN** holds the interfaces the mship provides to callers. **OUT** holds the interfaces it requires from its environment.
+Every boundary port is an **I/O interface**: it can carry information in either direction, as permitted by its contract. IN and OUT distinguish architectural roles, not one-way channels.
 
-![Mship pinout. IN at left is a provided interface. OUT at right is a required interface. A triangular adapter points to the interface it binds on each side.](assets/boundary.svg)
+| Role | I/O interface | Default initiation |
+| --- | --- | --- |
+| **IN** | Entry ($I$) — provided to callers | Caller → mship |
+| **OUT** | Outro ($O$) — required from suppliers | Mship → supplier |
 
-The pinout shows what to connect. Its arrows point from adapters to the interfaces they bind. Schematic traces show runtime interactions.
+- **Default flow:** a caller initiates through the entry I/O; the mship invokes its dependencies through outro I/Os.
+- **Return flow:** results, errors and other contract-defined messages can travel in the opposite direction on either interface.
+- A bidirectional exchange does not imply that both endpoints may initiate every operation; the contract determines this.
+
+![Mship pinout with entry I/O (I) on IN and outro I/O (O) on OUT. Adapter arrows denote binding, not information direction.](assets/boundary.svg)
+
+The pinout shows what to connect. Its arrows point from adapters to the interfaces they bind. Schematic traces show runtime interactions. A directed synchronous trace already includes its return; the headless trace has the distinct meaning that either endpoint can initiate.
 
 ### Composition across boundaries · conceptual
 
-![A caller uses an mship's provided port. The core reaches persistence, messaging or another microship through required interfaces and compatible bindings.](assets/composition-overview.svg)
+![One entry I/O and three outro I/Os. Arrows show the usual direction of initiation; information may return through each interface as permitted by its contract.](assets/composition-overview.svg)
 
-Let $I_m$ and $O_m$ be the provided and required port sets of an mship $m$, and $C_m$ its core.
+For this conceptual model, consider one entry I/O, $I$, and $n$ outro I/Os, $O_1,\ldots,O_n$, connected to the core $C_m$.
 
-$
-m=(I_m,C_m,O_m)
-$
+$$
+m=(I_m,C_m,O_m),\qquad I_m=\{I\},\quad O_m=\{O_1,\ldots,O_n\},\quad n\ge 0
+$$
 
-- **IN:** what callers can request from the mship.
+- **IN:** one entry I/O in this simplified model, through which callers invoke the mship and receive results.
 - **CORE:** the flows and domain rules that fulfill its purpose.
-- **OUT:** the services it needs from its environment, such as persistence, queues or other APIs.
+- **OUT:** zero or more outro I/Os for external dependencies, such as persistence, queues or other APIs.
+- The one-entry model is an illustrative abstraction, not an additional beta conformance restriction.
 
-A required port $o\in O_m$ may be bound to a compatible provided port $i\in I_n$ of another mship $n$, directly or through an adapter.
+An outro I/O $o\in O_m$ may be bound to a compatible entry I/O $i\in I_k$ of another mship $k$, directly or through an adapter.
 
-$
+$$
 o \leadsto i
-$
+$$
 
 The contract is the point of composition; consumers need not depend on the supplier's internal circuitry. Cross-mship composition rules remain an open decision in this edition.
 
@@ -329,7 +339,8 @@ An mship claiming conformance with this edition must meet four requirements.
 | **mship** | Microship, a software component with explicit provided and required ports |
 | **MSN** | Microship Schematic Notation |
 | **SVG** | Scalable Vector Graphics, the schematic output format |
-| **IN / CORE / OUT** | Provided interfaces and transport / flows and domain / required interfaces and infrastructure |
+| **IN / CORE / OUT** | Entry I/O and transport / flows and domain / outro I/Os and infrastructure |
+| **Entry I/O / outro I/O** | Provided / required interface role; both may exchange information in either direction according to their contracts |
 | **Interface / port** | Contract an mship provides or requires |
 | **Adapter** | Component that exposes one interface by translating calls to another interface or concrete implementation |
 | **Controller / wrapper** | Operational policy applied around a component, such as a timeout |

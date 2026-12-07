@@ -1,37 +1,40 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 290" width="680" height="290" role="img" aria-labelledby="compose-title compose-desc" style="display:block;margin:auto;max-width:100%;height:auto">
-  <title id="compose-title">Composition through explicit interfaces</title>
-  <desc id="compose-desc">A caller uses the provided interface I of mship m. Its core uses required ports O1, O2 and O3 to reach persistence, a queue, and a compatible provided port of mship n. Connections illustrate dependencies, not normative wiring or runtime message directions.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 340" width="680" height="340" role="img" aria-labelledby="compose-title compose-desc" style="display:block;margin:auto;max-width:100%;height:auto">
+  <title id="compose-title">Composition through entry and outro I/O</title>
+  <desc id="compose-desc">One entry I/O and three outro I/Os connect an mship to a caller and its suppliers. Arrows indicate default initiation. Information may travel both ways according to each contract.</desc>
   <defs>
     <marker id="compose-arrow" viewBox="0 0 8 8" refX="8" refY="4" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 8 4 0 8Z" fill="var(--accent, #25645f)"/></marker>
   </defs>
-  <rect x="137" y="34" width="274" height="222" rx="8" fill="var(--background, #faf8f3)" stroke="var(--accent, #25645f)" stroke-width="2"/>
+  <rect x="137" y="34" width="274" height="260" rx="8" fill="var(--background, #faf8f3)" stroke="var(--accent, #25645f)" stroke-width="2"/>
   <g fill="var(--surface, #eeeae2)" fill-opacity=".72" stroke="var(--border, #d8d1c5)">
-    <rect x="151" y="75" width="62" height="166" rx="4"/>
-    <rect x="223" y="75" width="106" height="166" rx="4"/>
-    <rect x="339" y="75" width="58" height="166" rx="4"/>
-    <rect x="12" y="135" width="86" height="46" rx="5"/>
-    <rect x="527" y="64" width="141" height="46" rx="5"/>
-    <rect x="527" y="135" width="141" height="46" rx="5"/>
-    <rect x="527" y="206" width="141" height="46" rx="5"/>
+    <rect x="151" y="75" width="62" height="203" rx="4"/>
+    <rect x="223" y="75" width="106" height="203" rx="4"/>
+    <rect x="339" y="75" width="58" height="203" rx="4"/>
+    <rect x="12" y="150" width="86" height="46" rx="5"/>
+    <rect x="527" y="93" width="141" height="46" rx="5"/>
+    <rect x="527" y="150" width="141" height="46" rx="5"/>
+    <rect x="527" y="207" width="141" height="46" rx="5"/>
   </g>
   <g fill="var(--accent, #25645f)" font-family="ui-monospace, monospace" font-size="14" font-weight="650" text-anchor="middle">
     <text x="274" y="56">mship m</text><text x="182" y="92">IN</text><text x="276" y="92">CORE</text><text x="368" y="92">OUT</text>
   </g>
   <g fill="none" stroke="var(--accent, #25645f)" stroke-width="1.8" marker-end="url(#compose-arrow)">
-    <path d="M98 158H165"/><path d="M198 158H245"/>
-    <path d="M307 158H325V121H351"/><path d="M307 158H351"/><path d="M307 158H325V195H351"/>
-    <path d="M385 121H457V87H527"/><path d="M385 158H527"/><path d="M385 195H457V229H511"/>
+    <path d="M98 173H166"/><path d="M198 173H245"/>
+    <path d="M307 173H325V116H352"/><path d="M307 173H352"/><path d="M307 173H325V230H352"/>
+    <path d="M384 116H527"/><path d="M384 173H527"/><path d="M384 230H511"/>
   </g>
   <g fill="var(--background, #faf8f3)" stroke="currentColor" stroke-width="1.6">
-    <circle cx="182" cy="158" r="16"/><rect x="245" y="137" width="62" height="42" rx="4"/>
-    <circle cx="368" cy="121" r="16"/><circle cx="368" cy="158" r="16"/><circle cx="368" cy="195" r="16"/>
-    <circle cx="527" cy="229" r="15"/>
+    <circle cx="182" cy="173" r="16"/><rect x="245" y="152" width="62" height="42" rx="4"/>
+    <circle cx="368" cy="116" r="16"/><circle cx="368" cy="173" r="16"/><circle cx="368" cy="230" r="16"/>
+    <circle cx="527" cy="230" r="16"/>
   </g>
   <g fill="currentColor" text-anchor="middle" font-family="ui-monospace, monospace" font-size="14">
-    <text x="182" y="163">I</text><text x="276" y="163">fl</text><text x="368" y="126">O1</text><text x="368" y="163">O2</text><text x="368" y="200">O3</text><text x="527" y="234">I</text>
-    <text x="55" y="163">Caller</text><text x="597" y="92">Persistence</text><text x="597" y="163">Queue</text><text x="604" y="234">mship n</text>
+    <g font-size="11"><text x="182" y="177">I/O</text><text x="368" y="120">I/O</text><text x="368" y="177">I/O</text><text x="368" y="234">I/O</text><text x="527" y="234">I/O</text></g>
+    <text x="276" y="178">fl</text><text x="55" y="178">Caller</text><text x="597" y="121">Persistence</text><text x="597" y="178">Queue</text><text x="604" y="235">mship k</text>
   </g>
   <g fill="var(--muted, #69655d)" font-family="system-ui, sans-serif" font-size="13" text-anchor="middle">
-    <text x="55" y="119">Consumer</text><text x="597" y="47">Suppliers</text><text x="340" y="280">Conceptual dependencies through contracts · not runtime traces</text>
+    <text x="55" y="134">Consumer</text><text x="597" y="77">Suppliers</text>
+    <g font-size="11"><text x="182" y="201">Entry · I</text><text x="368" y="143">Outro · O1</text><text x="368" y="200">Outro · O2</text><text x="368" y="257">Outro · O3</text><text x="527" y="270">Entry · I</text></g>
+    <text x="340" y="316">Arrows: default initiation</text>
+    <text x="340" y="333">Information can travel both ways, subject to each contract.</text>
   </g>
 </svg>

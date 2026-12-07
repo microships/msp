@@ -27,10 +27,11 @@
     </g>
   </g>
   <g fill="currentColor" font-family="ui-monospace, monospace" font-size="14" text-anchor="middle">
-    <text x="473" y="112">I</text><text x="543" y="112">fl</text><text x="613" y="112">O</text>
+    <text x="473" y="111" font-size="11">I/O</text><text x="543" y="112">fl</text><text x="613" y="111" font-size="11">I/O</text>
   </g>
   <g fill="var(--muted, #69655d)" font-family="system-ui, sans-serif" font-size="13" text-anchor="middle">
     <text x="137" y="55">Circuit schematic</text><text x="543" y="55">Software schematic</text>
+    <text x="473" y="139" font-size="10">Entry · I</text><text x="613" y="139" font-size="10">Outro · O</text>
     <text x="137" y="174">Design</text><text x="543" y="174">Architecture</text>
     <text x="137" y="283">Physical assembly</text><text x="543" y="283">Implementation and binding</text>
   </g>
