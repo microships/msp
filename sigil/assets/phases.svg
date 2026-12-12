@@ -21,11 +21,11 @@
     </g>
     <g text-anchor="middle">
       <text x="250" y="53">Contracts</text>
-      <text x="415" y="53">Layout</text>
-      <text x="600" y="53">SVG</text>
-      <text x="250" y="131">Scaffold</text>
-      <text x="415" y="131">Implement</text>
-      <text x="600" y="131">Bind and start</text>
+      <text x="415" y="53">Interactions</text>
+      <text x="600" y="53">Architecture</text>
+      <text x="250" y="131">Architecture</text>
+      <text x="415" y="131">Bind</text>
+      <text x="600" y="131">Start</text>
     </g>
   </g>
 </svg>

@@ -18,20 +18,20 @@
     <rect x="75" y="87" width="48" height="14" fill="var(--background, #faf8f3)"/>
     <path d="M179 119H199m-20 12h20"/>
     <circle cx="44" cy="94" r="3" fill="currentColor"/><circle cx="189" cy="94" r="3" fill="currentColor"/>
-    <!-- Software schematic uses existing MSP shapes: circle, square and directed trace. -->
+    <!-- Abstract mship boundary with an entry and an outro. -->
     <rect x="442" y="67" width="202" height="80" rx="5" stroke="var(--accent, #25645f)"/>
     <path d="M509 67V147M577 67V147" stroke="var(--border, #d8d1c5)"/>
     <path d="M489 107H525M561 107H597" marker-end="url(#bridge-flow)"/>
     <g fill="var(--background, #faf8f3)">
-      <circle cx="473" cy="107" r="16"/><rect x="527" y="91" width="32" height="32"/><circle cx="613" cy="107" r="16"/>
+      <circle cx="473" cy="107" r="16"/><circle cx="613" cy="107" r="16"/>
     </g>
   </g>
   <g fill="currentColor" font-family="ui-monospace, monospace" font-size="14" text-anchor="middle">
-    <text x="473" y="111" font-size="11">I/O</text><text x="543" y="112">fl</text><text x="613" y="111" font-size="11">I/O</text>
+    <text x="473" y="111" font-size="11">I/O</text><text x="543" y="112" font-size="11">mship</text><text x="613" y="111" font-size="11">I/O</text>
   </g>
   <g fill="var(--muted, #69655d)" font-family="system-ui, sans-serif" font-size="13" text-anchor="middle">
-    <text x="137" y="55">Circuit schematic</text><text x="543" y="55">Software schematic</text>
-    <text x="473" y="139" font-size="10">Entry · I</text><text x="613" y="139" font-size="10">Outro · O</text>
+    <text x="137" y="55">Circuit schematic</text><text x="543" y="55">Interface architecture</text>
+    <text x="473" y="139" font-size="10">Entry</text><text x="613" y="139" font-size="10">Outro</text>
     <text x="137" y="174">Design</text><text x="543" y="174">Architecture</text>
     <text x="137" y="283">Physical assembly</text><text x="543" y="283">Implementation and binding</text>
   </g>
@@ -45,9 +45,8 @@
     <rect x="462" y="208" width="162" height="57" rx="5" fill="var(--background, #faf8f3)"/>
     <path d="M475 220h40m-40 11h60m-60 11h47m-47 11h70" stroke-opacity=".7"/>
     <path d="M561 216v41" stroke="var(--border, #d8d1c5)"/>
-    <rect x="575" y="219" width="36" height="35" rx="3"/>
+    <path d="m579 238 8 8 19-19" stroke-linecap="round" stroke-linejoin="round"/>
   </g>
-  <g font-family="ui-monospace, monospace" fill="currentColor" font-size="11" text-anchor="middle"><text x="593" y="240">cfg</text></g>
   <g stroke="var(--accent, #25645f)" stroke-width="2" fill="none"><path d="M262 132H288M392 132H418"/></g>
   <rect x="288" y="111" width="104" height="42" rx="7" fill="var(--background, #faf8f3)" stroke="var(--accent, #25645f)" stroke-width="2"/>
   <g fill="var(--accent, #25645f)" text-anchor="middle" font-family="ui-monospace, monospace" font-weight="650"><text x="340" y="138" font-size="19">MSP</text></g>

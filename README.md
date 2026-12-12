@@ -1,12 +1,12 @@
 # The Microship Protocol
 
-The Microship Protocol (MSP) specifies the interface contracts, schematics, and assembly of mships.
+The Microship Protocol (MSP) applies the engineering discipline of circuit design and assembly to microservices. It defines the mship boundary, contracts, and the responsibilities of design and assembly.
 
-**MSP 0.1.1 · Public beta**
+**MSP 0.1.2 · Public beta**
 
-The [paper](sigil/intro.md) defines beta conformance and marks proposed design and tooling separately. The edition's release identifier is `v0.1.1`.
+The [paper](sigil/intro.md) explains entry and outro I/Os from the direction of initiation. It uses the same four beta conformance requirements as MSP 0.1.1.
 
-This revision clarifies the engineering analogy, entry and outro I/O roles, interface multiplicity, and the distinction between wiring and runtime traffic. The beta conformance requirements are unchanged from 0.1.0.
+The design notation is specified in MSN. MSA will specify the assembly workflow. [MSN specification](https://studio.microships.org/msn/) · [MSA tool documentation](https://microships.org/sdk/msa/)
 
 ## Build
 
