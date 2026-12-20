@@ -1,6 +1,6 @@
 # The Microship Protocol
 
-MSP 0.2.0 · Design, Assembly, Distribution
+MSP 0.2.1 · Design, Assembly, Distribution
 
 Copyright © 2026 Lucas Nicolás Masiero. All rights reserved.
 
@@ -65,6 +65,8 @@ Connect a reader and test a window from 09:00 to 11:00 against a booking from 08
 
 ### 2.3 Distribution
 
-**Which release fits another system?** MST defines microship types in the proposed distribution model. A standard **M** chip serves a reusable purpose. A custom **X** chip serves a particular integration.
+**Which release fits another system?** Microship Types (MST) identifies the component class, size and structural complexity. A standard **M** chip serves a reusable purpose. A custom **X** chip serves a particular integration.
+
+The companion `index.toml` links to the GitHub repositories for MSN, MSM, MSA and MST. Follow the reference for the question at hand. Select a stable release and record its tag before relying on a protocol rule.
 
 A team looking for a reusable calendar can inspect the release, its pinout and the storage contract. Selecting that component starts another design.
