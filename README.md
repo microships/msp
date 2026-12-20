@@ -1,12 +1,15 @@
 # The Microship Protocol
 
-The Microship Protocol (MSP) applies the engineering discipline of circuit design and assembly to microservices. It defines the mship boundary, contracts, and the responsibilities of design and assembly.
+[MSP 0.2.0](sigil/intro.md) connects circuit engineering to microservice engineering through **Design → Assembly → Distribution (DAD)**. Studio owns MSN and MSM for Design, Assembly owns MSA and Catalog will use MST to describe microship types.
 
-**MSP 0.1.2 · Public beta**
+The [published MSP 0.1.2 beta](https://github.com/microships/msp/tree/v0.1.2) remains the reference for conformance. This edition introduces Distribution and leaves the beta requirements in the earlier paper. It uses *Exit* for the required side called *outro* in that edition. The current readers are [MSN at Studio](https://studio.microships.org/msn/) and [MSA at Assembly](https://assembly.microships.org/msa/).
 
-The [paper](sigil/intro.md) explains entry and outro I/Os from the direction of initiation. It uses the same four beta conformance requirements as MSP 0.1.1.
-
-The design notation is specified in MSN. MSA will specify the assembly workflow. [MSN specification](https://studio.microships.org/msn/) · [MSA tool documentation](https://microships.org/sdk/msa/)
+| Phase | Reference | Status |
+| --- | --- | --- |
+| Design | [MSN 2.1.1](https://github.com/microships/msn/tree/v2.1.1) | Reference for the 2.1.0 language |
+| Design | [MSM 0.1.0](https://github.com/microships/msm/tree/v0.1.0) | Structural model using MSN 2.1.0 |
+| Assembly | [MSA 0.4.0](https://github.com/microships/msa/tree/v0.4.0) | MSP 0.1.2 baseline |
+| Distribution | MST | Proposed |
 
 ## Build
 
